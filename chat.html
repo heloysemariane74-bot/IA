@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assistente IA</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>💬 Assistente IA</h2>
+
+            <button id="newChatButton" class="new-chat">
+                + Nova conversa
+            </button>
+        </div>
+
+        <div class="history-title">
+            Histórico
+        </div>
+
+        <div id="history" class="history">
+            <!-- Conversas aparecem aqui -->
+        </div>
+
+        <button id="clearHistoryButton" class="clear-history">
+            🗑️ Limpar histórico
+        </button>
+
+    </aside>
+
+
+    <!-- CHAT -->
+    <section class="chat">
+
+        <header class="chat-header">
+
+            <div class="avatar">
+                💬
+            </div>
+
+            <div class="header-info">
+                <h1>Assistente IA</h1>
+                <p>Conversa com Inteligência Artificial</p>
+            </div>
+
+            <span class="online">
+                ● Online
+            </span>
+
+        </header>
+
+
+        <!-- MENSAGENS -->
+
+        <main class="messages" id="messages">
+
+            <div class="message received">
+
+                <div class="bubble">
+
+                    <div class="message-text">
+                        Olá! 👋
+                    </div>
+
+                    <div class="message-footer">
+                        <span>Agora</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="message received">
+
+                <div class="bubble">
+
+                    <div class="message-text">
+                        Digite uma mensagem para começar.
+                    </div>
+
+                    <div class="message-footer">
+                        <span>Agora</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- CAMPO DE MENSAGEM -->
+
+        <form class="input-area" id="chatForm">
+
+            <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Digite uma mensagem..."
+                    autocomplete="off"
+            >
+
+            <button type="submit" id="sendButton">
+                ➤
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<script src="./chat.js"></script>
+
+</body>
+
+</html>

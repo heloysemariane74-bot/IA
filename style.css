@@ -1,0 +1,566 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: #ffe4ec;
+
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   APLICAÇÃO
+========================================== */
+
+.app {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   BARRA LATERAL
+========================================== */
+
+.sidebar {
+    width: 270px;
+
+    background: #fff0f5;
+
+    border-right: 1px solid #f1c4d2;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px;
+}
+
+
+/* CABEÇALHO DA SIDEBAR */
+
+.sidebar-header h2 {
+    color: #542c3a;
+
+    font-size: 18px;
+
+    margin-bottom: 18px;
+}
+
+
+/* BOTÃO NOVA CONVERSA */
+
+.new-chat {
+    width: 100%;
+
+    border: none;
+
+    background: #d96b91;
+
+    color: white;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.new-chat:hover {
+    background: #c9577e;
+}
+
+
+/* TÍTULO HISTÓRICO */
+
+.history-title {
+    margin-top: 25px;
+
+    margin-bottom: 10px;
+
+    color: #8b596b;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+}
+
+
+/* HISTÓRICO */
+
+.history {
+    flex: 1;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+/* ITEM DO HISTÓRICO */
+
+.history-item {
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    color: #51323e;
+
+    font-size: 13px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    transition: 0.2s;
+}
+
+.history-item:hover {
+    background: #ffe0ea;
+}
+
+.history-item.active {
+    background: #ffd4e1;
+
+    font-weight: bold;
+}
+
+
+/* LIMPAR HISTÓRICO */
+
+.clear-history {
+    border: none;
+
+    background: transparent;
+
+    color: #a45670;
+
+    padding: 10px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    margin-top: 10px;
+}
+
+.clear-history:hover {
+    color: #c23f6b;
+}
+
+
+/* ==========================================
+   CHAT
+========================================== */
+
+.chat {
+    flex: 1;
+
+    height: 100vh;
+
+    background: #fff0f5;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.chat-header {
+    min-height: 80px;
+
+    background: #fff0f5;
+
+    border-bottom: 1px solid #f3c6d5;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 15px 22px;
+
+    gap: 12px;
+}
+
+
+.avatar {
+    width: 45px;
+    height: 45px;
+
+    background: #ffd9e5;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+
+.header-info h1 {
+    font-size: 18px;
+
+    color: #4a2733;
+}
+
+
+.header-info p {
+    font-size: 12px;
+
+    color: #9a6878;
+
+    margin-top: 4px;
+}
+
+
+.online {
+    margin-left: auto;
+
+    font-size: 12px;
+
+    color: #2e7d32;
+}
+
+
+/* ==========================================
+   MENSAGENS
+========================================== */
+
+.messages {
+    flex: 1;
+
+    background: #fff7fa;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+
+.message {
+    display: flex;
+
+    max-width: 75%;
+}
+
+
+.received {
+    align-self: flex-start;
+}
+
+
+.sent {
+    align-self: flex-end;
+}
+
+
+/* ==========================================
+   BALÕES
+========================================== */
+
+.bubble {
+    background: #ffeaf1;
+
+    color: #3d2930;
+
+    padding: 12px 15px;
+
+    border-radius: 15px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+
+.received .bubble {
+    border-bottom-left-radius: 4px;
+}
+
+
+.sent .bubble {
+    background: #d96b91;
+
+    color: white;
+
+    border-bottom-right-radius: 4px;
+}
+
+
+/* TEXTO */
+
+.message-text {
+    white-space: pre-wrap;
+}
+
+
+/* ==========================================
+   RODAPÉ DA MENSAGEM
+========================================== */
+
+.message-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 6px;
+}
+
+
+.message-footer span {
+    font-size: 9px;
+
+    color: #a47a88;
+}
+
+
+.sent .message-footer span {
+    color: #f9dce6;
+}
+
+
+/* ==========================================
+   BOTÃO COPIAR
+========================================== */
+
+.copy-button {
+    border: none;
+
+    background: transparent;
+
+    color: #a0526e;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    padding: 2px 4px;
+}
+
+
+.copy-button:hover {
+    color: #c23f6b;
+}
+
+
+.sent .copy-button {
+    color: #ffe5ee;
+}
+
+
+/* ==========================================
+   ERRO
+========================================== */
+
+.error-message .bubble {
+    background: #fff1f1;
+
+    color: #9b1c1c;
+
+    border: 1px solid #f0b5b5;
+}
+
+
+/* ==========================================
+   CAMPO DE TEXTO
+========================================== */
+
+.input-area {
+    min-height: 75px;
+
+    background: #fff0f5;
+
+    border-top: 1px solid #f3c6d5;
+
+    padding: 13px;
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.input-area input {
+    flex: 1;
+
+    border: 1px solid #e8b8c9;
+
+    background: #fffafd;
+
+    border-radius: 25px;
+
+    padding: 0 18px;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+
+.input-area input:focus {
+    border-color: #d96b91;
+
+    box-shadow: 0 0 0 2px rgba(217, 107, 145, 0.12);
+}
+
+
+.input-area input:disabled {
+    background: #f8e7ed;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   BOTÃO ENVIAR
+========================================== */
+
+.input-area button {
+    width: 46px;
+
+    height: 46px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #d96b91;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.input-area button:hover {
+    background: #c9577e;
+
+    transform: scale(1.03);
+}
+
+
+.input-area button:disabled {
+    background: #d9a7b9;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ==========================================
+   ROLAGEM
+========================================== */
+
+.messages::-webkit-scrollbar,
+.history::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.messages::-webkit-scrollbar-thumb,
+.history::-webkit-scrollbar-thumb {
+    background: #e5afc2;
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   CELULAR
+========================================== */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .message {
+        max-width: 88%;
+    }
+
+    .header-info p {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .sidebar {
+        width: 190px;
+
+        padding: 12px;
+    }
+
+    .sidebar-header h2 {
+        font-size: 15px;
+    }
+
+    .online {
+        display: none;
+    }
+
+    .messages {
+        padding: 15px;
+    }
+
+}
